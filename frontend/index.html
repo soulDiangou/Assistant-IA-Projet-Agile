@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assistant IA — Projet Agile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ── Sidebar ─────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">Agile AI</span>
+          <span class="logo-sub">Assistant</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a class="nav-item active" data-page="config">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Configuration IA</span>
+      </a>
+      <a class="nav-item" data-page="stories">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+        <span>User Stories</span>
+      </a>
+      <a class="nav-item" data-page="testcases">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>Cas de test</span>
+      </a>
+      <a class="nav-item" data-page="robot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+        <span>Scripts Robot</span>
+      </a>
+      <a class="nav-item" data-page="report">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        <span>Rapport de test</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="provider-status" id="provider-status">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-label">Non configuré</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Main ───────────────────────────────────────────── -->
+  <main class="main">
+
+    <!-- ── Page : Configuration ─────────────────────────── -->
+    <section class="page active" id="page-config">
+      <div class="page-header">
+        <h1>Configuration IA</h1>
+        <p class="page-desc">Choisissez votre provider IA et renseignez vos identifiants.</p>
+      </div>
+
+      <div class="card">
+        <div class="form-group">
+          <label class="form-label">Provider</label>
+          <div class="provider-grid" id="provider-grid">
+            <button class="provider-card active" data-provider="openai">
+              <span class="provider-logo">⚡</span>
+              <span>OpenAI</span>
+            </button>
+            <button class="provider-card" data-provider="anthropic">
+              <span class="provider-logo">🤖</span>
+              <span>Anthropic</span>
+            </button>
+            <button class="provider-card" data-provider="azure">
+              <span class="provider-logo">☁️</span>
+              <span>Azure OpenAI</span>
+            </button>
+            <button class="provider-card" data-provider="ollama">
+              <span class="provider-logo">🦙</span>
+              <span>Ollama (Local)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- OpenAI / Anthropic fields -->
+        <div id="fields-cloud">
+          <div class="form-group">
+            <label class="form-label" for="api-key">Clé API</label>
+            <input type="password" id="api-key" class="form-control" placeholder="sk-..." autocomplete="off" />
+          </div>
+          <div class="form-group" id="model-group">
+            <label class="form-label" for="model-select">Modèle</label>
+            <select id="model-select" class="form-control"></select>
+          </div>
+        </div>
+
+        <!-- Azure fields -->
+        <div id="fields-azure" style="display:none">
+          <div class="form-group">
+            <label class="form-label" for="azure-key">Clé API Azure</label>
+            <input type="password" id="azure-key" class="form-control" placeholder="Clé API" autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="azure-endpoint">Endpoint</label>
+            <input type="text" id="azure-endpoint" class="form-control" placeholder="https://my-resource.openai.azure.com/" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="azure-deployment">Nom du déploiement</label>
+            <input type="text" id="azure-deployment" class="form-control" placeholder="gpt-4o-deployment" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="azure-version">Version API</label>
+            <input type="text" id="azure-version" class="form-control" value="2024-02-01" />
+          </div>
+        </div>
+
+        <!-- Ollama fields -->
+        <div id="fields-ollama" style="display:none">
+          <div class="form-group">
+            <label class="form-label" for="ollama-url">URL Ollama</label>
+            <div class="input-row">
+              <input type="text" id="ollama-url" class="form-control" value="http://localhost:11434" />
+              <button class="btn btn-secondary btn-sm" id="btn-fetch-models">Récupérer les modèles</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ollama-model">Modèle</label>
+            <select id="ollama-model" class="form-control">
+              <option value="gpt-oss:20b">gpt-oss:20b</option>
+              <option value="llama3">llama3</option>
+              <option value="mistral">mistral</option>
+              <option value="codellama">codellama</option>
+              <option value="phi3">phi3</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" id="btn-save-config">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
+            Sauvegarder
+          </button>
+          <button class="btn btn-secondary" id="btn-test-config">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            Tester la connexion
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Page : User Stories ───────────────────────────── -->
+    <section class="page" id="page-stories">
+      <div class="page-header">
+        <h1>Génération de User Stories</h1>
+        <p class="page-desc">Décrivez votre besoin en langage naturel pour générer des user stories Agile avec priorisation MoSCoW.</p>
+      </div>
+
+      <div class="card">
+        <div class="form-group">
+          <label class="form-label" for="stories-need">Besoin à couvrir</label>
+          <textarea id="stories-need" class="form-control textarea-lg" rows="5"
+            placeholder="Ex : Je veux une application de gestion de tâches permettant aux équipes de créer, assigner et suivre des tâches en temps réel..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary btn-lg" id="btn-gen-stories">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            Générer les user stories
+          </button>
+        </div>
+      </div>
+
+      <div id="stories-result" style="display:none">
+        <div class="result-header">
+          <h2 id="stories-count"></h2>
+          <div class="export-section">
+            <span class="export-label">Exporter en :</span>
+            <div class="export-buttons" id="stories-export-btns"></div>
+          </div>
+        </div>
+        <div id="stories-list" class="stories-grid"></div>
+      </div>
+    </section>
+
+    <!-- ── Page : Cas de test ────────────────────────────── -->
+    <section class="page" id="page-testcases">
+      <div class="page-header">
+        <h1>Génération de Cas de test</h1>
+        <p class="page-desc">Collez une user story pour générer des cas de test structurés (max 15).</p>
+      </div>
+
+      <div class="card">
+        <div class="form-group">
+          <label class="form-label" for="tc-story">User story</label>
+          <div class="import-bar" id="import-stories-bar" style="display:none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
+            <span>User stories disponibles — </span>
+            <button class="link-btn" id="btn-import-story">Importer depuis la génération précédente</button>
+          </div>
+          <textarea id="tc-story" class="form-control textarea-lg" rows="6"
+            placeholder="Collez ici la user story ou saisissez-la...&#10;&#10;Ex : En tant qu'utilisateur, je veux me connecter avec mon email et mon mot de passe afin d'accéder à mon espace personnel."></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary btn-lg" id="btn-gen-testcases">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            Générer les cas de test
+          </button>
+        </div>
+      </div>
+
+      <div id="tc-warning" class="alert alert-warning" style="display:none"></div>
+
+      <div id="tc-result" style="display:none">
+        <div class="result-header">
+          <h2 id="tc-count"></h2>
+          <div class="export-section">
+            <span class="export-label">Exporter en :</span>
+            <div class="export-buttons" id="tc-export-btns"></div>
+          </div>
+        </div>
+        <div id="tc-list" class="testcases-list"></div>
+      </div>
+    </section>
+
+    <!-- ── Page : Robot Framework ────────────────────────── -->
+    <section class="page" id="page-robot">
+      <div class="page-header">
+        <h1>Scripts Robot Framework</h1>
+        <p class="page-desc">Générez automatiquement des scripts Robot Framework à partir de vos cas de test.</p>
+      </div>
+
+      <div class="card">
+        <div class="form-group">
+          <label class="form-label" for="robot-input">Cas de test (texte libre ou JSON)</label>
+          <div class="import-bar" id="import-testcases-bar" style="display:none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
+            <span>Cas de test disponibles — </span>
+            <button class="link-btn" id="btn-import-tc">Importer depuis la génération précédente</button>
+          </div>
+          <textarea id="robot-input" class="form-control textarea-lg" rows="6"
+            placeholder="Collez ici vos cas de test ou une description des scénarios à automatiser..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary btn-lg" id="btn-gen-robot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            Générer le script Robot Framework
+          </button>
+        </div>
+      </div>
+
+      <div id="robot-result" style="display:none">
+        <div class="result-header">
+          <h2>Script généré</h2>
+          <div class="export-section">
+            <span class="export-label">Exporter en :</span>
+            <div class="export-buttons" id="robot-export-btns"></div>
+          </div>
+        </div>
+        <div class="code-block-wrapper">
+          <button class="copy-btn" id="btn-copy-robot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            Copier
+          </button>
+          <pre class="code-block" id="robot-script"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Page : Rapport de test ────────────────────────── -->
+    <section class="page" id="page-report">
+      <div class="page-header">
+        <h1>Rapport / PV de test</h1>
+        <p class="page-desc">Collez vos résultats de tests pour générer un rapport structuré et professionnel.</p>
+      </div>
+
+      <div class="card">
+        <div class="form-group">
+          <label class="form-label" for="report-input">Résultats de tests</label>
+          <textarea id="report-input" class="form-control textarea-lg" rows="8"
+            placeholder="Collez ici vos résultats de tests (texte libre, JSON, logs Robot Framework, etc.)&#10;&#10;Ex :&#10;TC-001 Connexion valide : PASS&#10;TC-002 Connexion invalide : PASS&#10;TC-003 Mot de passe oublié : FAIL - Erreur 500 côté serveur&#10;TC-004 Déconnexion : PASS"></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary btn-lg" id="btn-gen-report">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            Générer le rapport
+          </button>
+        </div>
+      </div>
+
+      <div id="report-result" style="display:none">
+        <div class="result-header">
+          <h2 id="report-title">Rapport de test</h2>
+          <div class="export-section">
+            <span class="export-label">Exporter en :</span>
+            <div class="export-buttons" id="report-export-btns"></div>
+          </div>
+        </div>
+        <div id="report-content"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ── Loading overlay ────────────────────────────────────── -->
+<div class="loading-overlay" id="loading-overlay" style="display:none">
+  <div class="loading-card">
+    <div class="spinner"></div>
+    <p id="loading-text">Génération en cours…</p>
+  </div>
+</div>
+
+<!-- ── Toast ───────────────────────────────────────────────── -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="/static/js/api.js"></script>
+<script src="/static/js/app.js"></script>
+<script src="/static/js/config_page.js"></script>
+<script src="/static/js/stories.js"></script>
+<script src="/static/js/testcases.js"></script>
+<script src="/static/js/robot.js"></script>
+<script src="/static/js/report.js"></script>
+</body>
+</html>
